@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Merry Christmas 🎄</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1f3c4c, #0f2027);
+      font-family: "Comic Sans MS", "Segoe UI", sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      width: 360px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .gift {
+      font-size: 50px;
+      cursor: pointer;
+      margin: 25px 0;
+      transition: transform 0.2s;
+    }
+
+    .gift:hover {
+      transform: scale(1.2) rotate(-5deg);
+    }
+
+    .gift.open {
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.4); }
+      100% { transform: scale(1); }
+    }
+
+    #msg {
+      display: none;
+      margin-top: 15px;
+      font-size: 20px;
+      color: #ffd966;
+    }
+
+    .music-btn {
+      margin-top: 20px;
+      padding: 10px 18px;
+      font-size: 16px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      background: #ff5f5f;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05);
+      background: #ff3b3b;
+    }
+
+    .snow {
+      position: fixed;
+      top: -10px;
+      font-size: 16px;
+      animation: fall linear;
+      color: white;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>🎄 Merry Christmas 🎄</h1>
+    <p>
+      Chúc Thúy Thủy một mùa Giáng Sinh<br>
+      ấm áp, bình yên và thật nhiều niềm vui ✨
+    </p>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <div id="msg">💌 về rùi lấy nha</div>
+
+    <button class="music-btn" onclick="toggleMusic()">🔊 Bật nhạc</button>
+
+    <audio id="music" loop>
+      <source src="https://cdn.pixabay.com/download/audio/2022/12/06/audio_8a3f8b2c8c.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const music = document.getElementById("music");
+    const btn = document.querySelector(".music-btn");
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        music.play();
+        btn.innerText = "🔈 Tắt nhạc";
+      } else {
+        music.pause();
+        btn.innerText = "🔊 Bật nhạc";
+      }
+      isPlaying = !isPlaying;
+    }
+
+    function openGift() {
+      document.querySelector(".gift").classList.add("open");
+      setTimeout(() => {
+        document.getElementById("msg").style.display = "block";
+      }, 400);
+    }
+
+    setInterval(() => {
+      const snow = document.createElement("div");
+      snow.className = "snow";
+      snow.innerText = "❄";
+      snow.style.left = Math.random() * window.innerWidth + "px";
+      snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(snow);
+
+      setTimeout(() => snow.remove(), 5000);
+    }, 300);
+  </script>
+</body>
+</html>
